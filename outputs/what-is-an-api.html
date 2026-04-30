@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What on earth is an API? — aiforbeginners.au</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,800;0,900;1,400;1,800&family=Architects+Daughter&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fffbf4;--ink:#1c1917;--pop1:#ff6b35;--pop2:#4ecdc4;--pop3:#ffe66d;--pop4:#a8e6cf;--pop5:#ffb3c6;--pop6:#c5b3ff;--muted:#9a8c7e;--rule:#e8ddd0}
+  *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;color-scheme:light}
+  body{background:var(--bg);color:var(--ink);font-family:'Nunito',sans-serif;font-weight:400;line-height:1.7;overflow-x:hidden;padding-top:68px;padding-left:185px}
+  .side-nav{position:fixed;left:16px;top:50%;transform:translateY(-50%);width:148px;height:auto;max-height:calc(100vh - 120px);background:white;border:2px solid var(--ink);border-radius:18px;padding:14px 10px;z-index:60;display:flex;flex-direction:column;gap:1px;box-shadow:4px 4px 0 var(--ink);overflow-y:auto}
+  .nav-brand{font-family:'Architects Daughter',cursive;font-size:13px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:6px;margin-bottom:2px}
+  .dot{width:10px;height:10px;background:var(--pop1);border-radius:50%;border:2px solid var(--ink);animation:bop 2s ease-in-out infinite;display:inline-block}
+  @keyframes bop{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .nav-tagline{font-size:10px;font-weight:600;color:var(--muted);margin-bottom:12px;letter-spacing:.02em}.nav-section{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:8px 0 4px}
+  .nav-divider{height:1px;background:var(--rule);margin:10px 0}
+  .nav-link{display:block;padding:5px 8px;font-size:11px;font-weight:600;color:var(--muted);text-decoration:none;border-radius:6px;margin-bottom:1px;line-height:1.4;transition:color .12s,background .12s}
+  .nav-link:hover{color:var(--ink);background:var(--rule)}.nav-link.active{background:var(--ink);color:var(--pop3);font-weight:800}
+  .nav-bottom{display:none}.nav-sub-btn{width:100%;font-size:12px;font-weight:800;background:var(--pop1);color:#fff;border:2px solid var(--ink);border-radius:10px;padding:9px 12px;cursor:pointer;font-family:'Nunito',sans-serif;box-shadow:2px 2px 0 var(--ink)}
+  .mob-nav-btn{display:none;position:fixed;top:14px;left:14px;z-index:70;background:var(--pop3);border:2px solid var(--ink);border-radius:8px;width:38px;height:38px;font-size:18px;cursor:pointer;align-items:center;justify-content:center;box-shadow:2px 2px 0 var(--ink)}
+  .nav-overlay{display:none;position:fixed;inset:0;background:rgba(28,25,23,.4);z-index:55}.nav-overlay.open{display:block}header{padding:16px 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--ink);background:var(--pop3);position:fixed;top:0;left:0;right:0;z-index:100}
+  .site-name{font-family:'Architects Daughter',cursive;font-size:19px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+  .header-sub-btn{font-size:13px;font-weight:800;background:var(--pop1);color:#fff;padding:8px 20px;border-radius:20px;border:2px solid var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--ink);font-family:'Nunito',sans-serif}
+  .hero{padding:56px 28px 40px;max-width:820px;margin:0 auto}
+  .post-badge{display:inline-flex;align-items:center;gap:8px;background:var(--pop2);border:2px solid var(--ink);border-radius:30px;padding:5px 16px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:24px;box-shadow:3px 3px 0 var(--ink)}
+  h1{font-family:'Nunito',sans-serif;font-size:clamp(28px,7vw,52px);font-weight:900;line-height:1.1;letter-spacing:-1px;margin-bottom:20px}
+  h1 .hl{background:var(--pop2);padding:0 6px;border-radius:4px}
+  .post-meta{font-size:14px;font-weight:600;color:var(--muted)}
+  .content{max-width:720px;margin:0 auto;padding:52px 28px 80px}
+  .content p{font-size:17px;line-height:1.85;color:#2a2520;margin-bottom:26px}
+  .content p strong{font-weight:800;color:var(--ink)}.content em{font-style:italic}
+  .analogy-box{background:var(--pop3);border:2px solid var(--ink);border-radius:16px;padding:28px 28px;margin:36px 0;box-shadow:5px 5px 0 var(--ink)}
+  .analogy-box .ab-head{font-family:'Architects Daughter',cursive;font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .analogy-box p{font-size:16px;line-height:1.7;color:#2a2520;margin-bottom:10px;font-weight:600}
+  .analogy-box p:last-child{margin-bottom:0}
+  .flow{display:flex;align-items:center;justify-content:center;gap:10px;margin:28px 0;flex-wrap:wrap}
+  .flow-step{background:white;border:2px solid var(--ink);border-radius:10px;padding:10px 16px;font-size:14px;font-weight:800;box-shadow:3px 3px 0 var(--ink);text-align:center}
+  .flow-arrow{font-size:22px;color:var(--pop1);font-weight:900}
+  .pull-quote{background:white;border:2px solid var(--ink);border-radius:16px;padding:30px 32px;margin:40px 0;font-family:'Architects Daughter',cursive;font-size:clamp(16px,3.5vw,21px);line-height:1.5;color:var(--ink);box-shadow:5px 5px 0 var(--ink);position:relative;text-align:center}
+  .pull-quote::before{content:'"';font-size:72px;color:var(--pop1);position:absolute;top:-16px;left:20px;line-height:1;font-family:Georgia,serif}
+  .read-more{background:white;border:2px solid var(--ink);border-radius:16px;padding:28px;margin:48px 0;box-shadow:4px 4px 0 var(--ink)}
+  .read-more h3{font-family:'Architects Daughter',cursive;font-size:17px;margin-bottom:14px}
+  .read-more ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .read-more li a{font-size:14px;font-weight:700;color:var(--pop1);text-decoration:none}
+  .read-more li a:hover{text-decoration:underline}
+  .post-nav{display:flex;justify-content:space-between;gap:16px;margin:40px 0;flex-wrap:wrap}
+  .post-nav a{font-size:14px;font-weight:800;color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:10px;padding:10px 18px;background:white;box-shadow:3px 3px 0 var(--ink);transition:transform .12s}
+  .post-nav a:hover{transform:translate(-2px,-2px)}
+  .byline{display:flex;align-items:center;gap:16px;padding:22px 20px;border:2px solid var(--ink);border-radius:14px;margin:52px 0;background:var(--pop4);box-shadow:4px 4px 0 var(--ink)}
+  .byline-avatar{width:50px;height:50px;border-radius:50%;background:var(--ink);color:var(--pop3);display:flex;align-items:center;justify-content:center;font-family:'Architects Daughter',cursive;font-size:20px;flex-shrink:0;border:2px solid var(--ink)}
+  .byline-name{font-size:15px;font-weight:800;margin-bottom:2px}.byline-role{font-size:13px;color:#4a4040;font-weight:600}
+  footer{text-align:center;padding:28px 24px;font-size:14px;font-weight:700;color:var(--ink);border-top:3px solid var(--ink);margin-top:40px;background:var(--pop3)}footer a{color:var(--ink);text-decoration:none}
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(28,25,23,.55);z-index:200;align-items:center;justify-content:center;padding:20px}
+  .modal-overlay.open{display:flex}.modal{background:var(--bg);border:2px solid var(--ink);border-radius:20px;padding:36px 32px;width:100%;max-width:420px;box-shadow:6px 6px 0 var(--ink);position:relative}
+  .modal-close{position:absolute;top:14px;right:18px;background:none;border:none;font-size:24px;cursor:pointer;color:var(--muted)}
+  .modal-icon{font-size:36px;margin-bottom:12px}.modal-head{font-family:'Architects Daughter',cursive;font-size:24px;margin-bottom:8px}
+  .modal-sub{font-size:14px;color:var(--muted);margin-bottom:24px;font-weight:600}.modal-form{display:flex;flex-direction:column;gap:12px}
+  .modal-input{padding:12px 16px;border:2px solid var(--ink);border-radius:10px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:600;background:white;outline:none}
+  .modal-btn{background:var(--ink);color:var(--pop3);border:2px solid var(--ink);border-radius:10px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;padding:13px;cursor:pointer}
+  .modal-note{font-size:12px;color:var(--muted);font-weight:600}
+  .modal-success{display:none;text-align:center;padding:20px 0}.ms-icon{font-size:42px;margin-bottom:12px}.ms-text{font-family:'Architects Daughter',cursive;font-size:22px;line-height:1.4}
+  @media(max-width:960px){body{padding-left:0}.side-nav{top:0;left:0;transform:translateX(-100%);transition:transform .25s ease;border-radius:0;width:220px;height:100vh;max-height:100vh;box-shadow:none;background:var(--pop3);border:none;border-right:2px solid var(--ink);padding:28px 16px}.side-nav.open{transform:translateX(0)}.nav-bottom{display:flex!important}.nav-sub-btn{display:block!important}.mob-nav-btn{display:flex}}.side-nav{transform:translateX(-100%);transition:transform .25s ease}.mob-nav-btn{display:flex}}
+  @media(max-width:600px){.hero{padding:36px 18px 28px}.content{padding:36px 18px 60px}.flow{gap:6px}.flow-step{font-size:12px;padding:8px 12px}}
+</style>
+</head>
+<body>
+<button class="mob-nav-btn" id="mobNavBtn" onclick="toggleNav()">☰</button>
+<div class="nav-overlay" id="navOverlay" onclick="toggleNav()"></div>
+<nav class="side-nav" id="sideNav">
+  <a href="index.html" class="nav-brand"><span class="dot"></span> aiforbeginners</a>
+  <p class="nav-tagline">no-hype guide to the A-word</p>
+  <div class="nav-divider"></div>
+  <span class="nav-section">Posts</span>
+  <a href="index.html" class="nav-link">✦ Welcome — start here</a>
+  <a href="what-is-ai.html" class="nav-link">What actually IS AI?</a>
+  <a href="what-is-an-llm.html" class="nav-link">What's an LLM?</a>
+  <a href="claude-vs-chatgpt.html" class="nav-link">Claude vs ChatGPT</a>
+  <a href="claude-vs-claude-code.html" class="nav-link">Claude vs Cowork</a>
+  <a href="what-is-an-api.html" class="nav-link active">What is an API?</a>
+  <a href="how-to-ship-something.html" class="nav-link">How do I ship something?</a>
+  <div class="nav-divider"></div>
+  <div class="nav-bottom"><button class="nav-sub-btn" onclick="openModal()">Subscribe ✉</button></div>
+</nav>
+<header><a class="site-name" href="index.html"><span class="dot"></span>AI for Beginners</a><button class="header-sub-btn" onclick="openModal()">Subscribe ✉</button></header>
+<section class="hero">
+  <div class="post-badge">✦ Post 05 · May 2026</div>
+  <h1>What on earth is an <span class="hl">API?</span></h1>
+  <p class="post-meta">By Danielle Seymour · 4 min read</p>
+</section>
+<div class="content">
+
+  <p>API stands for Application Programming Interface. Which tells you absolutely nothing. So let's ignore the name and talk about what it actually does.</p>
+
+  <div class="analogy-box">
+    <div class="ab-head">🍽️ The restaurant analogy</div>
+    <p>You're at a restaurant. You know what you want. The kitchen can make it. But you don't walk into the kitchen yourself — you tell the waiter, the waiter takes your order back to the kitchen, and comes back with your food.</p>
+    <p>That's an API. It's the waiter.</p>
+  </div>
+
+  <div class="flow">
+    <div class="flow-step">You<br><em style="font-size:11px;font-weight:600">(the app)</em></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">API<br><em style="font-size:11px;font-weight:600">(the waiter)</em></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">The Service<br><em style="font-size:11px;font-weight:600">(the kitchen)</em></div>
+  </div>
+
+  <p>When two apps talk to each other, they do it through an API. When you connect Claude to Notion, or your email, or your calendar — that connection happens through an API. You're essentially giving Claude a menu of what the service can do, and Claude places the orders.</p>
+
+  <div class="pull-quote">
+    An API key is basically a password that lets one app talk to another.
+  </div>
+
+  <p>This matters for a practical reason: as you start using AI for more things, you'll keep hearing the word "API." It usually just means the bridge between two tools. An <strong>API key</strong> is a unique string of letters and numbers that identifies you — like a member card for the restaurant.</p>
+
+  <p>There's actually an API key sitting in the code of this website. It's for Buttondown, the newsletter tool. When you subscribe, that key is what securely sends your email address across to them. You never see it. It just works in the background.</p>
+
+  <p>Most APIs for AI tools have a free tier — meaning you can connect things and use them without paying, up to a certain amount. Which is a very good reason to start experimenting.</p>
+
+  <div class="byline">
+    <div class="byline-avatar">D</div>
+    <div class="byline-text">
+      <div class="byline-name">Danielle Seymour</div>
+      <div class="byline-role">(AI DID THE REST)</div>
+    </div>
+  </div>
+
+  <div class="read-more">
+    <h3>↗ Read more</h3>
+    <ul>
+      <li><a href="https://www.cloudflare.com/learning/security/api/what-is-an-api/" target="_blank">↗ Cloudflare: What is an API?</a></li>
+      <li><a href="https://www.mulesoft.com/resources/api/what-is-an-api" target="_blank">↗ MuleSoft: What is an API?</a></li>
+      <li><a href="https://www.howtogeek.com/343877/what-is-an-api/" target="_blank">↗ How-To Geek: What is an API? (in plain English)</a></li>
+    </ul>
+  </div>
+
+  <div class="post-nav">
+    <a href="claude-vs-claude-code.html">← Claude vs Cowork</a>
+    <a href="how-to-ship-something.html">How do I ship something? →</a>
+  </div>
+</div>
+<footer><p><a href="index.html">aiforbeginners.au</a> &nbsp;·&nbsp; Adelaide, Australia &nbsp;·&nbsp; 2026</p></footer>
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal"><button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modalForm"><div class="modal-icon">✉️</div><div class="modal-head">Stay in the loop</div><p class="modal-sub">New posts when they're ready. No spam.</p>
+      <form class="modal-form" id="modalSubForm"><input class="modal-input" type="text" id="modalName" placeholder="Your first name"><input class="modal-input" type="email" id="modalEmail" placeholder="your@email.com" required><button class="modal-btn" type="submit">Subscribe →</button><p class="modal-note">Unsubscribe whenever. Promise.</p></form>
+    </div>
+    <div class="modal-success" id="modalSuccess"><div class="ms-icon">🎉</div><div class="ms-text">You're in!<br>See you in your inbox.</div></div>
+  </div>
+</div>
+<script>
+  function toggleNav(){document.getElementById('sideNav').classList.toggle('open');document.getElementById('navOverlay').classList.toggle('open')}
+  function openModal(){document.getElementById('modalOverlay').classList.add('open');document.body.style.overflow='hidden'}
+  function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow=''}
+  function handleOverlayClick(e){if(e.target===document.getElementById('modalOverlay'))closeModal()}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+  document.getElementById('modalSubForm').addEventListener('submit',function(e){e.preventDefault();document.getElementById('modalForm').style.display='none';document.getElementById('modalSuccess').style.display='block';setTimeout(closeModal,2800)});
+</script>
+</body></html>
